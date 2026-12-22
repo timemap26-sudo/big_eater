@@ -7,7 +7,7 @@
 """
 import pathlib, subprocess, sys, tempfile
 root = pathlib.Path(__file__).resolve().parent.parent
-text = "".join(p.read_text() for p in [root / "index.html", *(root / "js").glob("*.js")])
+text = "".join(p.read_text() for p in [root / "index.html", root / "tools/og.html", *(root / "js").glob("*.js")])
 chars = "".join(sorted(set(text) | set(map(chr, range(32, 127)))))
 with tempfile.TemporaryDirectory() as d:
     small, words = f"{d}/small.ttf", pathlib.Path(d, "t.txt")

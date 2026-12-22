@@ -29,6 +29,7 @@ node --test test/*.mjs
 | `js/stage.js` | 食物、腮紅、盤子塔的繪圖 |
 | `js/main.js` | 流程、計分、電腦選手的速度 |
 | `tools/subset-font.py` | 改了介面文字後，重新產生字型 |
+| `tools/og.html` | 分享預覽圖 `assets/og.png` 的原稿 |
 
 網址加 `?delegate=gpu` 可以改用 GPU 辨識。
 

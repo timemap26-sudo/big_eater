@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>大胃王｜用手塞的大食比賽</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="對著 iPad 鏡頭把手往嘴裡塞，塞越快吃越多。一個人挑戰，或兩個人對戰。">
+<meta name="theme-color" content="#D2341F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大胃王">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/goround.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+<div id="stage">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="fx"></canvas>
+</div>
+
+<main id="home" class="screen">
+  <header>
+    <h1>大胃王</h1>
+    <p class="how">對著鏡頭，把手往嘴裡塞。<br>塞越快，一口吃越多。</p>
+  </header>
+  <fieldset class="menu">
+    <legend>今天吃什麼</legend>
+    <div id="foods"></div>
+  </fieldset>
+  <div class="order">
+    <fieldset class="seg"><legend>幾個人</legend>
+      <label><input type="radio" name="players" value="1" checked><span>一個人</span></label>
+      <label><input type="radio" name="players" value="2"><span>兩人對戰</span></label>
+    </fieldset>
+    <fieldset class="seg"><legend>比多久</legend>
+      <label><input type="radio" name="secs" value="20"><span>20 秒</span></label>
+      <label><input type="radio" name="secs" value="30" checked><span>30 秒</span></label>
+      <label><input type="radio" name="secs" value="60"><span>60 秒</span></label>
+    </fieldset>
+    <button id="start" class="go">打開鏡頭開吃</button>
+  </div>
+  <p class="privacy">鏡頭畫面只在這台裝置上辨識，不會上傳。</p>
+</main>
+
+<section id="checkin" class="screen" aria-live="polite">
+  <div class="card">
+    <h2>臉和雙手都要入鏡</h2>
+    <p id="checkin-hint"></p>
+    <progress id="load" max="1" value="0" aria-label="辨識模型下載進度"></progress>
+  </div>
+  <div id="seats"></div>
+</section>
+
+<section id="count" class="screen"><div id="count-num" aria-live="assertive"></div></section>
+
+<section id="hud" class="screen">
+  <div id="timer" role="timer">30</div>
+  <div id="meters"></div>
+</section>
+
+<section id="paused" class="screen">
+  <div class="card">
+    <h2>比賽暫停了</h2>
+    <p>時間停在你離開的那一刻。</p>
+    <div class="row"><button id="resume" class="go">繼續比賽</button><button class="plain" data-home>回到菜單</button></div>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="slip">
+    <div class="slip-main">
+      <h2 id="r-title"></h2>
+      <p id="r-sub"></p>
+      <ol id="r-rank"></ol>
+      <dl id="r-stats"></dl>
+    </div>
+    <figure id="r-photo"><figcaption>塞最快的一刻</figcaption></figure>
+    <div class="row">
+      <button id="again" class="go">再比一場</button>
+      <button class="plain" data-home>換一道菜</button>
+    </div>
+  </div>
+</section>
+
+<section id="trouble" class="screen">
+  <div class="card">
+    <h2 id="t-title"></h2>
+    <p id="t-body"></p>
+    <div class="row">
+      <button id="retry" class="go">再試一次</button>
+      <button id="tapmode" class="plain">改用手指點螢幕玩</button>
+      <button class="plain" data-home>回到菜單</button>
+    </div>
+  </div>
+</section>
+
+<nav id="corner">
+  <button id="quit" data-home>離開</button>
+  <button id="mute" aria-pressed="false">聲音開</button>
+</nav>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

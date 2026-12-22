@@ -1,0 +1,13 @@
+{
+  "name": "大胃王",
+  "short_name": "大胃王",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#D2341F",
+  "theme_color": "#D2341F",
+  "icons": [
+    { "src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
